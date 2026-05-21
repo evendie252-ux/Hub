@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesan Burger & Minuman 🍔🥤</title>
+    <style>
+        * {
+            font-family: 'Arial', sans-serif;
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #fff3e0;
+            padding: 20px;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #e65100;
+            margin-bottom: 25px;
+            font-size: 28px;
+        }
+
+        .menu-section {
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .menu-section h2 {
+            color: #ff6f00;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ffcc80;
+            padding-bottom: 8px;
+        }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #f5f5f5;
+        }
+
+        .item:last-child {
+            border-bottom: none;
+        }
+
+        .item-name {
+            font-size: 17px;
+            font-weight: 500;
+        }
+
+        .price {
+            color: #2e7d32;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+
+        .qty-input {
+            width: 50px;
+            padding: 6px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        button {
+            background-color: #ff6f00;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            margin: 15px 0;
+            transition: background 0.3s;
+        }
+
+        button:hover {
+            background-color: #e65100;
+        }
+
+        .receipt {
+            background: #fff8e1;
+            border: 2px dashed #ffab40;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .receipt h3 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #bf360c;
+        }
+
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            font-size: 15px;
+        }
+
+        .total-summary {
+            background: #ffe0b2;
+            border-radius: 10px;
+            padding: 18px;
+            margin-top: 20px;
+            text-align: center;
+            font-weight: bold;
+            color: #e65100;
+            font-size: 17px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>🍔 PESANAN BURGER & MINUMAN 🥤</h1>
+
+    <!-- Menu Burger -->
+    <div class="menu-section">
+        <h2>🍟 Menu Burger</h2>
+        <div class="item">
+            <span class="item-name">Burger Keju Lezat 🧀</span>
+            <span class="price">Rp 25.000</span>
+            <input type="number" class="qty-input" id="burger1" min="0" value="0">
+        </div>
+        <div class="item">
+            <span class="item-name">Burger Daging Sapi 🍖</span>
+            <span class="price">Rp 30.000</span>
+            <input type="number" class="qty-input" id="burger2" min="0" value="0">
+        </div>
+        <div class="item">
+            <span class="item-name">Burger Ayam Krispi 🍗</span>
+            <span class="price">Rp 28.000</span>
+            <input type="number" class="qty-input" id="burger3" min="0" value="0">
+        </div>
+    </div>
+
+    <!-- Menu Minuman -->
+    <div class="menu-section">
+        <h2>🧃 Menu Minuman</h2>
+        <div class="item">
+            <span class="item-name">Es Teh Manis 🧊</span>
+            <span class="price">Rp 8.000</span>
+            <input type="number" class="qty-input" id="drink1" min="0" value="0">
+        </div>
+        <div class="item">
+            <span class="item-name">Es Jeruk Segar 🍊</span>
+            <span class="price">Rp 12.000</span>
+            <input type="number" class="qty-input" id="drink2" min="0" value="0">
+        </div>
+        <div class="item">
+            <span class="item-name">Soda Gembira 🥤</span>
+            <span class="price">Rp 15.000</span>
+            <input type="number" class="qty-input" id="drink3" min="0" value="0">
+        </div>
+    </div>
+
+    <button onclick="buatStruk()">📄 Buat Struk Pesanan 🧾</button>
+
+    <!-- Struk Pesanan -->
+    <div class="receipt" id="strukPesanan">
+        <h3>🧾 STRUK PEMESANAN</h3>
+        <div id="daftarPesanan"></div>
+    </div>
+
+    <!-- Total Barang & Harga -->
+    <div class="total-summary">
+        <p>📦 TOTAL BARANG: <span id="totalBarang">0</span> item</p>
+        <p style="margin-top:8px;">💰 TOTAL BAYAR: <span id="totalHarga">Rp 0</span></p>
+    </div>
+
+    <script>
+        function buatStruk() {
+            // Data menu
+            const menu = [
+                { nama: "Burger Keju Lezat 🧀", harga: 25000, id: "burger1" },
+                { nama: "Burger Daging Sapi 🍖", harga: 30000, id: "burger2" },
+                { nama: "Burger Ayam Krispi 🍗", harga: 28000, id: "burger3" },
+                { nama: "Es Teh Manis 🧊", harga: 8000, id: "drink1" },
+                { nama: "Es Jeruk Segar 🍊", harga: 12000, id: "drink2" },
+                { nama: "Soda Gembira 🥤", harga: 15000, id: "drink3" }
+            ];
+
+            let daftarHTML = "";
+            let totalBarang = 0;
+            let totalHarga = 0;
+
+            menu.forEach(item => {
+                let jumlah = parseInt(document.getElementById(item.id).value) || 0;
+                if (jumlah > 0) {
+                    let subTotal = jumlah * item.harga;
+                    daftarHTML += `
+                        <div class="receipt-item">
+                            <span>${jumlah} x ${item.nama}</span>
+                            <span>Rp ${subTotal.toLocaleString('id-ID')}</span>
+                        </div>
+                    `;
+                    totalBarang += jumlah;
+                    totalHarga += subTotal;
+                }
+            });
+
+            // Tampilkan struk dan total
+            document.getElementById("daftarPesanan").innerHTML = daftarHTML || "<p style='text-align:center;'>Belum ada pesanan 😥</p>";
+            document.getElementById("strukPesanan").style.display = "block";
+            document.getElementById("totalBarang").textContent = totalBarang;
+            document.getElementById("totalHarga").textContent = `Rp ${totalHarga.toLocaleString('id-ID')}`;
+        }
+    </script>
+
+</body>
+</html>
